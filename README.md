@@ -94,7 +94,12 @@ smart-student-planner/
 ├── tests/
 │   └── theme.test.mjs            # Node tests for theme.mjs
 ├── docs/                         # Architecture, decisions, stories, backlog, testing, retro, AI reflection
-└── _bmad-output/                 # Story implementation plans
+├── data/                         # SQLite database folder (only .gitkeep is committed)
+├── AGENTS.md                     # Rules for AI coding agents working in this repo
+├── _bmad/                        # BMAD configuration and scripts (installed by the BMAD installer)
+├── .claude/skills/               # BMAD agents as skills: Core Tools, Method, Founder (v7.2.1)
+├── company/                      # Founder Advisor business record (company.md)
+└── _bmad-output/                 # BMAD outputs: epic, UX handoff, architecture spine, story plans, lean canvas
 ```
 
 `data/` (the SQLite database) and `.env` are created locally. They are git-ignored and never committed.
@@ -581,7 +586,20 @@ Possible future improvements are listed in [docs/backlog.md](docs/backlog.md): u
 | [docs/testing.md](docs/testing.md) | Test commands, recorded results, MVP acceptance checklist |
 | [docs/retro.md](docs/retro.md) | Retrospective |
 | [docs/ai-reflection.md](docs/ai-reflection.md) | Reflection on using AI tools during development |
-| [`_bmad-output/…/tickets/`](_bmad-output/initiative-smart-student-planner/tickets/epic-notes-todos/tickets/) | Detailed implementation plans for each story |
+| [`_bmad-output/initiative-smart-student-planner/`](_bmad-output/initiative-smart-student-planner/README.md) | BMAD planning records: epic, UX handoff and architecture spine (reconstructed afterwards, as marked), plus the original story plans |
+| [Lean canvas](_bmad-output/lean-canvas-smart-student-planner/lean-canvas-smart-student-planner.md) ([HTML view](_bmad-output/lean-canvas-smart-student-planner/lean-canvas-smart-student-planner.html)) | BMAD Founder Advisor (Nadia): the business model on one page and its riskiest assumption |
+| [company/company.md](company/company.md) | Founder business record: venture, stage, metrics, documents |
+| [AGENTS.md](AGENTS.md) | Rules for AI coding agents working in this repository |
+
+### BMAD agents
+
+BMAD v7.2.1 is installed for Claude Code with three modules:
+
+- **Core Tools:** the `bmad` setup and help agent.
+- **Method:** the Analyst, PM, Product Owner, UX Designer, Architect and Developer agents.
+- **Founder:** Nadia, the Founder Advisor.
+
+To reinstall or update them, run `npx bmad-method install -m method,founder -t claude-code -y`. This needs Node 22+ and [uv](https://docs.astral.sh/uv/).
 
 ---
 

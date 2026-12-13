@@ -26,4 +26,7 @@ Each reconstructed file starts with a provenance notice and lists its sources. A
 
 ## Founder records
 
-Business-side work with the BMAD Founder Advisor (Nadia) lives in [`company/`](../../company/) and in Founder output folders here, once sessions are run.
+Business-side work with the BMAD Founder Advisor (Nadia) is recorded in:
+
+- [Lean canvas](../lean-canvas-smart-student-planner/lean-canvas-smart-student-planner.md), session of 2026-12-13
+- [company/company.md](../../company/company.md), the business record that later Founder documents quote
