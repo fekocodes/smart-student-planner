@@ -147,17 +147,9 @@ source .venv/Scripts/activate
 python -m pip install -r requirements.txt
 ```
 
-### 4. Create the database folder
+> **Database folder:** the database lives at `data/db.sqlite3`. The `data/` folder is in the repository (kept with `data/.gitkeep`) because SQLite won't create missing folders. If you deleted it, run `mkdir data` before migrating.
 
-The database lives at `data/db.sqlite3`. SQLite does not create missing folders, so create the folder once before migrating:
-
-```bash
-mkdir data
-```
-
-> Skip this step and `migrate` fails with `django.db.utils.OperationalError: unable to open database file`.
-
-### 5. (Optional) Configure AI
+### 4. (Optional) Configure AI
 
 ```bash
 cp .env.example .env          # Windows PowerShell: Copy-Item .env.example .env
@@ -165,7 +157,7 @@ cp .env.example .env          # Windows PowerShell: Copy-Item .env.example .env
 
 Then open `.env` and set `GROQ_API_KEY`. See [Configuration](#configuration).
 
-### 6. Apply migrations and run the server
+### 5. Apply migrations and run the server
 
 ```bash
 python manage.py migrate
@@ -540,7 +532,7 @@ See [docs/testing.md](docs/testing.md) for the acceptance checklist.
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `OperationalError: unable to open database file` on `migrate` or `runserver` | The `data/` folder does not exist | `mkdir data`, then `python manage.py migrate` |
+| `OperationalError: unable to open database file` on `migrate` or `runserver` | The `data/` folder is missing (it is in the repo, but may have been deleted) | `mkdir data`, then `python manage.py migrate` |
 | `no such table: planner_note` (or `planner_todo`) | Migrations have not been applied | `python manage.py migrate` |
 | `ImportError: Couldn't import Django` | The virtual environment is not active, or dependencies are not installed | Activate `.venv` and run `pip install -r requirements.txt` |
 | `Python was not found` on Windows | The Microsoft Store `python` alias is getting in the way | Use the `py` launcher (`py -3.15 …`) or turn off the alias in *Settings → Apps → Advanced app settings → App execution aliases* |
